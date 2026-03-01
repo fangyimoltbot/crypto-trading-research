@@ -1,0 +1,19 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: ctr_redis
+    ports:
+      - "6380:6379"
+  postgres:
+    image: postgres:16-alpine
+    container_name: ctr_postgres
+    environment:
+      POSTGRES_DB: jesse_db
+      POSTGRES_USER: jesse_user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - ctr_pgdata:/var/lib/postgresql/data
+volumes:
+  ctr_pgdata:
